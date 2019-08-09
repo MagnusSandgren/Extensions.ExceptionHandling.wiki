@@ -1,0 +1,1 @@
+This is a simple little library built to ensure consistent global error handling, supporting [RFC 7807](https://tools.ietf.org/html/rfc7807) in ASP .net core APIs.
