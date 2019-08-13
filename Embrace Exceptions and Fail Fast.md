@@ -169,4 +169,10 @@ But... What about when you want to do something else? Say you have created a `Do
 
 So how should you code it? You could add another catch block, but that would violate SOLIDs open-closed principle. With time, more use-cases could pile up as more exception types would need to be addressed differently. Thus, the code could get awfully crowded. What’s more, the different use-cases could end up returning different error formats to your consumers, making it harder for them to integrate with your API. 
 
-This library was made to address these issues by reducing the time configure and extend global exception handling, while forcing the developer to adhere to [RFC 7807](https://tools.ietf.org/html/rfc7807) ensuring the same error format for all failed requests.
+This library was made to address these issues by
+- Reducing setup time
+- 
+
+
+
+reducing the time configure and extend global exception handling, while forcing the developer to adhere to [RFC 7807](https://tools.ietf.org/html/rfc7807) ensuring the same error format for all failed requests.
