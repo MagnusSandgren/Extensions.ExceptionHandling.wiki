@@ -24,13 +24,13 @@ services.AddExceptionHandlers(
 
 You can add as many assemblies as you want.
 
-**Alternative 3** gives you the opertunity to manually add exception handlers by type. You can add as many types as you want.
+**Alternative 3** gives you the opportunity to manually add exception handlers by type. You can add as many types as you want.
 
-Though it is posible, it is **reccomended to only use one call to register the exception handlers**. See [Validation](#Validation). 
+Though it is possible, it is **recommended to only use one call to register the exception handlers**. See [Validation](#Validation). 
 
 # Validation
-Both `AddExceptionHandlers` and `AddExceptionHandlersByTypes` ensures **no duplicate handlers for a specific exception type**. That is, if two exception handlers targeting, say `Exception` (`IExceptionHandler<Exception>`), or `ApplicationException` (`IExceptionHandler<ApplicationException>`), is attempted registered to the IOC container, an `InvalidOperationException` would be thrown. This is to ensure no anbiguity on which exception handler would handle a specific exception type. Please note that it is able to do this validation by comparing the services already registered on the IOC container with the incoming exception handlers. Each call to either `AddExceptionHandlers` and `AddExceptionHandlersByTypes` will perform this validation. Therefore it is **reccomended to only use one call to register the exception handlers** to minimize the need to iterate through the registered services. 
+Both `AddExceptionHandlers` and `AddExceptionHandlersByTypes` ensures **no duplicate handlers for a specific exception type**. That is, if two exception handlers targeting, say `Exception` (`IExceptionHandler<Exception>`), or `ApplicationException` (`IExceptionHandler<ApplicationException>`), is attempted registered to the IOC container, an `InvalidOperationException` would be thrown. This is to ensure no ambiguity on which exception handler would handle a specific exception type. Please note that it can do this validation by comparing the services already registered on the IOC container with the incoming exception handlers. Each call to either `AddExceptionHandlers` and `AddExceptionHandlersByTypes` will perform this validation. Therefore, it is **recommended to only use one call to register the exception handlers** to minimize the need to iterate through the registered services. 
 
-In addition to ensuring no duplicate handlers, `AddExceptionHandlersByTypes` will validate that the types it recieves actually implements `IExceptionHandler<TException`. If not, a `InvalidOperationException` will be thrown.
+In addition to ensuring no duplicate handlers, `AddExceptionHandlersByTypes` will validate that the types it receives implements `IExceptionHandler<TException>`. If not, a `InvalidOperationException` will be thrown.
 
 Sending `null` as argument to either `AddExceptionHandlers` or `AddExceptionHandlersByTypes` is ignored.
